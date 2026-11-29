@@ -44,7 +44,8 @@ INSTALLED_APPS = [
     'accounts',
     'rest_framework.authtoken',
     'programs',
-    'section'
+    'section',
+    'unit',
 ]
 
 MIDDLEWARE = [

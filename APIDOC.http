@@ -111,7 +111,7 @@ Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
 ###
 POST http://127.0.0.1:8000/section/course/1/module/
 Content-Type: application/json
-Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
+Authorization: Token 4332b90a527337218bcaeff7ca162ebed4a8ad79
 
   {
         "title": "Operators and Expressions",
@@ -137,8 +137,47 @@ Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
 
 #API call for deleting a module
 ###
-DELETE   http://127.0.0.1:8000/section/module/10/
+DELETE   http://127.0.0.1:8000/section/module/6/
+Accept: application/json
+Authorization: Token 4332b90a527337218bcaeff7ca162ebed4a8ad79
+
+#===============LESSON ENDPOINTS====================
+
+#API call for creating a lesson
+###
+POST http://127.0.0.1:8000/unit/module/1/lesson/
+Content-Type: application/json
+Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
+
+{
+    "title": "Writing and Running Your First Python Program",
+    "description": "Create a Python file, write a simple Hello, World! program, and run it.",
+    "video_url": "https://www.youtube.com/watch?v=kqtD5dpn9C8",
+    "duration": "12 minutes"
+  }
+
+#API call for retrieving a lesson
+###
+GET http://127.0.0.1:8000/unit/lesson/2/
 Accept: application/json
 Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
 
+#API call for updating a lesson
+###
+PUT http://127.0.0.1:8000/unit/lesson/3/
+Content-Type: application/json
+Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
 
+{
+    "title": "Writing and Running Your First Python Program",
+    "description": "Create a Python file, write a simple Hello, World! program, and run it.",
+    "video_url": "https://www.youtube.com/watch?v=kqtD5dpn9C8",
+    "duration": "15 minutes"
+    
+  }
+
+#API call for deleting a lesson
+###
+DELETE http://127.0.0.1:8000/unit/lesson/4/
+Accept: application/json
+Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7

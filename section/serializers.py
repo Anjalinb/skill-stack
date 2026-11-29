@@ -2,7 +2,12 @@ from rest_framework import serializers
 
 from section.models import Module
 
+from unit.models import Lesson
+from unit.serializers import LessonSerializer
+
 class ModuleSerializer(serializers.ModelSerializer):
+
+    lessons=serializers.SerializerMethodField(read_only=True)
 
     class Meta:
 
@@ -11,3 +16,12 @@ class ModuleSerializer(serializers.ModelSerializer):
         fields="__all__"
 
         read_only_fields=["id","trainer","created_at","updated_at","course","module_no"]
+
+    def get_lessons(self,obj):
+
+        lessons=Lesson.objects.filter(module=obj)
+
+        serializer_instance=LessonSerializer(lessons,many=True)
+
+        return serializer_instance.data
+

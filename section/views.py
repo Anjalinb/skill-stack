@@ -7,9 +7,11 @@ from rest_framework import authentication,permissions
 
 from section.models import Module
 from section.serializers import ModuleSerializer
+from section.permissions import IsCourseOwner
 
 from programs.models import Course
 from programs.permissions import IsOwner
+
 
 
 class ModuleCreateView(APIView):

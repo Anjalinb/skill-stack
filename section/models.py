@@ -25,13 +25,15 @@ class Module(models.Model):
 
     def save(self,*args,**kwargs):
 
-        last_module_obj=Module.objects.filter(course=self.course).last()
+        if self._state.adding:
 
-        if last_module_obj:
+            last_module_obj=Module.objects.filter(course=self.course).last()
 
-            self.module_no=last_module_obj.module_no+1
+            if last_module_obj:
 
-        else:
-            self.module_no=1
+                self.module_no=last_module_obj.module_no+1
+
+            else:
+                self.module_no=1
 
         return super().save(*args,**kwargs)
