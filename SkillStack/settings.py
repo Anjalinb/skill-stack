@@ -46,6 +46,8 @@ INSTALLED_APPS = [
     'programs',
     'section',
     'unit',
+    'enrollment',
+    'feedback',
 ]
 
 MIDDLEWARE = [

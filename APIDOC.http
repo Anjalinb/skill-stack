@@ -33,8 +33,8 @@ POST http://127.0.0.1:8000/accounts/token/
 Content-Type: application/json
 
 {
-    "username":"admin",
-    "password":"admin123"
+    "username":"hiba",
+    "password":"hiba123"
 }
 
 #API call for updating trainer profile
@@ -181,3 +181,57 @@ Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
 DELETE http://127.0.0.1:8000/unit/lesson/4/
 Accept: application/json
 Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
+
+#================ENROLLMENT ENDPOINTS==============
+
+#API call for creating an enrollment
+###
+POST http://127.0.0.1:8000/enrollment/course/1/
+Content-Type: application/json
+Authorization: Token 52a1cb3b281e2ee1f3c8ca0d8c608059d5c1bc14
+
+{}
+
+#API call for retrieving an enrollment
+###
+GET http://127.0.0.1:8000/enrollment/1/
+Accept: application/json
+Authorization: Token b15d8713d7add1286a764367fd0c07d08c8f6352
+
+#API call for deleting an enrollment
+###
+DELETE http://127.0.0.1:8000/enrollment/10/
+Accept: application/json
+Authorization: Token b15d8713d7add1286a764367fd0c07d08c8f6352
+
+#====================REVIEW ENDPOINTS=====================
+###
+POST http://127.0.0.1:8000/feedback/course/4/review/
+Content-Type: application/json
+Authorization: Token 6d8a50e8ef6e180f2bc360dac583c48d16a29b2f
+
+{
+   "description": "The course was difficult to follow.",
+    "rating": 2
+}
+
+###
+GET http://127.0.0.1:8000/feedback/review/3/
+Accept: application/json
+Authorization: Token 6d8a50e8ef6e180f2bc360dac583c48d16a29b2f
+
+###
+PUT http://127.0.0.1:8000/feedback/review/3/
+Content-Type: application/json
+Authorization: Token 6d8a50e8ef6e180f2bc360dac583c48d16a29b2f
+
+{
+  "description": "The course was difficult to follow.",
+    "rating": 3
+}
+
+###
+DELETE http://127.0.0.1:8000/feedback/review/4/
+Accept: application/json
+Authorization: Token 6d8a50e8ef6e180f2bc360dac583c48d16a29b2f
+
