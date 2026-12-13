@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'unit',
     'enrollment',
     'feedback',
+    'task_management'
 ]
 
 MIDDLEWARE = [

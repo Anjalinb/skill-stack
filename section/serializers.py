@@ -5,9 +5,14 @@ from section.models import Module
 from unit.models import Lesson
 from unit.serializers import LessonSerializer
 
+from task_management.models import Task
+from task_management.serializers import TaskSerializer
+
 class ModuleSerializer(serializers.ModelSerializer):
 
     lessons=serializers.SerializerMethodField(read_only=True)
+
+    tasks=serializers.SerializerMethodField(read_only=True)
 
     class Meta:
 
@@ -25,3 +30,12 @@ class ModuleSerializer(serializers.ModelSerializer):
 
         return serializer_instance.data
 
+
+    def get_tasks(self,obj):
+
+        tasks=Task.objects.filter(module=obj)
+
+        serializer_instance=TaskSerializer(tasks,many=True)
+
+        return serializer_instance.data
+    

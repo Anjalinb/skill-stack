@@ -25,4 +25,5 @@ urlpatterns = [
     path('unit/',include("unit.urls")),
     path('enrollment/',include("enrollment.urls")),
     path('feedback/',include("feedback.urls")),
+    path('task_management/',include("task_management.urls")),
 ]

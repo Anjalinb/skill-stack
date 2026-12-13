@@ -205,6 +205,7 @@ Accept: application/json
 Authorization: Token b15d8713d7add1286a764367fd0c07d08c8f6352
 
 #====================REVIEW ENDPOINTS=====================
+#API call for creating a review
 ###
 POST http://127.0.0.1:8000/feedback/course/4/review/
 Content-Type: application/json
@@ -215,11 +216,13 @@ Authorization: Token 6d8a50e8ef6e180f2bc360dac583c48d16a29b2f
     "rating": 2
 }
 
+#API call for retrieving a review
 ###
 GET http://127.0.0.1:8000/feedback/review/3/
 Accept: application/json
 Authorization: Token 6d8a50e8ef6e180f2bc360dac583c48d16a29b2f
 
+#API call for updating a review
 ###
 PUT http://127.0.0.1:8000/feedback/review/3/
 Content-Type: application/json
@@ -227,11 +230,53 @@ Authorization: Token 6d8a50e8ef6e180f2bc360dac583c48d16a29b2f
 
 {
   "description": "The course was difficult to follow.",
-    "rating": 3
+  "rating": 3
 }
 
+#API call for deleting a review
 ###
 DELETE http://127.0.0.1:8000/feedback/review/4/
 Accept: application/json
 Authorization: Token 6d8a50e8ef6e180f2bc360dac583c48d16a29b2f
+
+
+#=========================TASK ENDPOINTS=========================
+
+#API call for creating a task
+###
+POST http://127.0.0.1:8000/task_management/module/1/task/
+Content-Type: application/json
+Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
+
+ {
+    
+    "title": "Add Two Numbers",
+    "description": "Ask the user for two numbers and print their sum."
+  
+  }
+
+
+#API call for retrieving a task
+###
+GET http://127.0.0.1:8000/task_management/task/1/
+Accept: application/json
+Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
+
+#API call for updating a task
+###
+PUT http://127.0.0.1:8000/task_management/task/1/
+Content-Type: application/json
+Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
+
+{
+  "title": "Print a Message",
+  "description": "Write a Python program that prints Hello, World!!! to the screen."
+}
+
+#API call for deleting a task
+###
+DELETE http://127.0.0.1:8000/task_management/task/4/
+Accept: application/json
+Authorization: Token ac9e2debb69f5962dd60104e8b00808cde6564f7
+
 
